@@ -38,7 +38,7 @@ jobs:
       - name: Montar la carpeta site
         run: |
           mkdir -p site
-          cp dist/index.html site/
+          cp dist/docs/index.html site/
           cp openapi.yaml site/
 
       - name: artifact v4
