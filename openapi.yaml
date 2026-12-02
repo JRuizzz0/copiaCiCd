@@ -5,7 +5,7 @@ info:
   description: API educativa para prácticas de automatización.
 security: []
 servers:
-  - url: http://localhost:3000
+  - url: /components/schemas/NoExiste
 paths:
   /health:
     get:
