@@ -32,26 +32,21 @@ jobs:
       - name: Validar
         run: npm run openapi:lint
 
-      - name: documentacion
+      - name: Generar la documentación
         run: npm run docs:build
 
-      - name: Montar la carpeta site
+      - name: Montar la carpeta site/
         run: |
           mkdir -p site
           cp dist/docs/index.html site/
           cp openapi.yaml site/
 
-      - name: artifact v4
+      - name: Subir site 
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
-      - name: paso2
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-deploy:
+  deploy:
     runs-on: ubuntu-latest
     needs: build
     permissions:
@@ -63,4 +58,4 @@ deploy:
     steps:
       - name: Desplegar en GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 
+        uses: actions/deploy-pages@v4
