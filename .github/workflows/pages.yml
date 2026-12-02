@@ -1,0 +1,53 @@
+name: Documentacion Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validar
+        run: npm run openapi:lint
+
+      - name: documentacion
+        run: npm run docs:build
+
+      - name: Montar la carpeta site
+        run: |
+          mkdir -p site
+          cp dist/index.html site/
+          cp openapi.yaml site/
+
+      - name: artifact v4
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: paso2
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
