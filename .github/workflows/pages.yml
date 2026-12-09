@@ -42,7 +42,7 @@ jobs:
           cp openapi.yaml site/
 
       - name: Subir site 
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
