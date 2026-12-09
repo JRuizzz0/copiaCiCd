@@ -5,7 +5,7 @@ info:
   description: API educativa para prácticas de automatización.
 security: []
 servers:
-  - url: /components/schemas/NoExiste
+  - url: http://localhost:3000
 paths:
   /health:
     get:
@@ -32,6 +32,11 @@ paths:
       summary: Lista las tareas
       responses:
         '200': { description: Lista de tareas }
+        description: Lista de tareas
+        content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoExiste'
     post:
       operationId: createTask
       summary: Crea una tarea
